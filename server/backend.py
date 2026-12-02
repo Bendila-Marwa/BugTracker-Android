@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
    if body['id']!=id or not body['title'].strip() or not body['description'].strip():return self.reply(400)
    with connect() as c:c.execute('INSERT OR REPLACE INTO issues VALUES (?,?)',(id,json.dumps(body)))
    self.reply(204)
-  except (ValueError,KeyError,TypeError):self.reply(400)
+  except (ValueError,KeyError,TypeError,AttributeError):self.reply(400)
  def do_DELETE(self):
   if not self.path.startswith('/issues/'):return self.reply(404)
   with connect() as c:c.execute('DELETE FROM issues WHERE id=?',(self.path.split('/')[-1],))
