@@ -4,3 +4,6 @@ build/
 local.properties
 .idea/
 *.iml
+
+*.sqlite
+__pycache__/
